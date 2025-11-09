@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Protótipo responsivo e acessível do website da EDM — ações rápidas: pagar fatura, reportar falha, pedir ligação nova">
+    <meta name="keywors" content="moeda eletronica">
+    <meta name="author" content="Dorcilio Sitoe">
+    <title>EDM — Proposta de Layout Acessível</title>
+    <style>
+
+        :root{
+            --brand:#ff9305;
+            --accent:#f8a304;
+            --bg:#f8bf04;
+            --card:#ffffff;
+            --text:#050505;
+            --muted:#030303;
+            --focus: 3px solid #0c0c0c;
+            --max-width:1100px;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+     *{box-sizing:border-box}
+      html,body{height:100%}
+      body{
+           margin: 0;
+           background:linear-gradient(180deg, var(--bg), #fff);
+           color:var(--text);
+          -webkit-font-smoothing:antialiased;
+          -moz-osx-font-smoothing:grayscale;
+          line-height:1.45;
+      }
+      a{color:inherit;text-decoration:none}
+      .container{max-width:var(--max-width);margin:0 auto;padding:20px}
+
+    header{background:var(--card);border-bottom:1px solid #e6eef6;position:sticky;top:0;z-index:50}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--brand),#006699);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .site-title{font-weight:700;font-size:1.05rem}
+
+    nav{display:flex;gap:14px;align-items:center}
+    .nav-list{display:flex;gap:12px;align-items:center}
+    .btn-primary{background:var(--brand);color:white;padding:10px 14px;border-radius:8px;font-weight:600;border:none;cursor:pointer}
+    .btn-ghost{background:transparent;padding:8px 12px;border-radius:8px;border:1px solid transparent}
+    .login{border:1px solid #d6e6f5;padding:8px 12px;border-radius:8px}
+
+    .mobile-toggle{display:none}
+    @media (max-width:880px){
+        .nav-list{display:none}
+        .mobile-toggle{display:inline-flex}
+    }
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;padding:30px 0;align-items:center}
+    .hero h1{font-size:1.6rem;margin:0 0 12px}
+    .lead{color:var(--muted);margin-bottom:18px}
+    .quick-actions{display:flex;flex-direction:column;gap:12px}
+    .action-card{background:var(--card);border-radius:12px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(9,30,66,0.06);border:1px solid #eaf2fb}
+    .action-card svg{width:34px;height:34px}
+    .action-title{font-weight:700}
+    .action-desc{font-size:0.95rem;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+    @media (max-width:980px){.hero{grid-template-columns:1fr};.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.grid{grid-template-columns:1fr}}
+
+    .card{background:var(--card);padding:16px;border-radius:12px;border:1px solid #eef6fc}
+    .card h3{margin:0 0 8px;font-size:1rem}
+    .card p{margin:0;color:var(--muted)}
+
+    .news{display:flex;flex-direction:column;gap:12px}
+    .news-item{display:flex;gap:12px;align-items:flex-start}
+    .news-item img{width:90px;height:60px;border-radius:6px;object-fit:cover}
+
+    footer{margin-top:28px;padding:20px;border-top:1px solid #e6eef6;background:transparent}
+    .footer-grid{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+    :focus{outline:none}
+    a:focus,button:focus,input:focus{box-shadow:var(--focus);border-radius:8px}
+
+    .skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{left:10px;top:10px;width:auto;height:auto;padding:8px 12px;background:#fff;border:1px solid #ccc;z-index:999}
+
+    .muted{color:var(--muted)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Saltar para o conteúdo principal</a>
+    <header role="banner" aria-label="Cabeçalho principal">
+        <div class="container topbar">
+            <div class="brand">
+                <div class="logo" aria-hidden="true">EDM</div>
+            </div>
+            <div class="site-title">Electricidade de Moçambique</div>
+            <div class="muted" style="font-size:0.86rem">Serviços e informação ao cidadão</div>
+        </div>
+        <nav role="navigation" aria-label="Navegação principal">
+            <button class="mobile-toggle btn-ghost" id="menuToggle" aria-expanded="false" aria-controls="primaryNav">☰<span class="sr-only">Abrir menu</span></button>
+            <div class="nav-list" id="primaryNav">
+                <a href="#servicos" class="btn-ghost">Serviços</a>
+                <a href="#pagar" class="btn-ghost">Pagar fatura</a>
+                <a href="#faturas" class="btn-ghost">Faturas</a>
+                <a href="#contactos" class="btn-ghost">Contactos</a>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+                <a href="#login" class="login" aria-label="Entrar na área do cliente">Área do Cliente</a>
+                <button class="btn-primary" onclick="location.href='#pagar'">Pagar Agora</button>
+            </div>
+        </nav>
+
+        <div id="mobileNav" style="display:none;background:#f8fcff;border-top:1px solid #e6eef6">
+            <div class="container" style="padding:10px;display:flex;flex-direction:column;gap:8px">
+                <a href="#servicos" class="btn-ghost">Serviços</a>
+                <a href="#pagar" class="btn-ghost">Pagar fatura</a>
+                <a href="#faturas" class="btn-ghost">Faturas</a>
+                <a href="#contactos" class="btn-ghost">Contactos</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" role="main">
+        <div class="container hero" aria-label="Área de acesso rápido">
+            <section aria-labelledby="heroTitle">
+                <h1 id="heroTitle">Serviços essenciais — rápido, seguro e acessível</h1>
+                <p class="lead">Pague a sua fatura, reporte uma avaria ou solicite nova ligação sem complicações. Este protótipo foca acessibilidade, velocidade e clareza.</p>
+
+                <div class="grid" aria-hidden="false">
+                    <article class="card" id="pagar">
+                        <h3>Pagar Fatura</h3>
+                        <p class="muted">Pague com referência, MBWay ou cartão.</p>
+                        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+                            <button class="btn-primary" onclick="openPayment()">Pagar agora</button>
+                            <a href="#" class="btn-ghost">Ver histórico</a>
+                        </div>
+                    </article>
+
+                    <article class="card" id="reportar">
+                        <p class="muted">Envie a sua ocorrência rapidamente — a nossa equipa recebe e confirma.</p>
+                        <div style="margin-top:12px;display:flex;gap:8px">
+                            <button class="btn-primary" onclick="openReport()">Reportar</button>
+                            <a href="#" class="btn-ghost">Ver mapa de avarias</a>
+                        </div>
+                    </article>
+
+                    <article class="card" id="ligacao">
+                        <h3>Pedido de Ligação</h3>
+                        <p class="muted">Solicite nova ligação residencial ou comercial.</p>
+                        <div style="margin-top:12px;display:flex;gap:8px">
+                            <button class="btn-primary" onclick="openRequest()">Solicitar</button>
+                            <a href="#" class="btn-ghost">Requisitos</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div style="margin-top:18px">
+                    <h2 style="font-size:1.05rem;margin-bottom:8px">Ações rápidas</h2>
+                    <div class="quick-actions" role="list">
+                        <div class="action-card" role="listitem">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M3 12h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div>
+                                <div class="action-title">Pagar fatura por referência</div>
+                                <div class="action-desc">Insira a referência para efetuar o pagamento.</div>
+                            </div>
+                            <div class="action-card" role="listitem">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M2 12h20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="action-title">Solicitar ligação</div>
+                            <div class="action-desc">Acompanhamento passo-a-passo do pedido.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <aside aria-labelledby="noticiasTitle" style="padding:10px;background:transparent">
+                <h2 id="noticiasTitle">Notícias e Avisos</h2>
+                <div class="news" role="list">
+                    <article class="news-item" role="listitem">
+                        <img src="https://via.placeholder.com/160x100.png?text=EDM" alt="Equipa de intervenção da EDM em campo">
+                        <div>
+                            <div style="font-weight:700">Intervenções programadas — Maputo</div>
+                            <div class="muted">21 Novembro 2025 — manutenção programada em zonas centrais.</div>
+                        </div>
+                    </article>
+
+                    <article class="news-item" role="listitem">
+                        <img src="https://via.placeholder.com/160x100.png?text=Fatura" alt="Imagem representando fatura eletrónica">
+                        <div>
+                            <div style="font-weight:700">Novo portal de faturas digitais</div>
+                            <div class="muted">A partir de Dezembro 2025 as faturas estarão disponíveis por email.</div>
+                        </div>
+                    </article>
+                </div>
+
+                <div style="margin-top:12px">
+                    <a href="#" class="btn-ghost" style="display:inline-block">Ver todas as notícias</a>
+                </div>
+            </aside>
+        </div>
+
+        <div class="container" style="margin-top:10px">
+            <section aria-labelledby="servicos" id="servicos">
+                <h2 id="servicosTitle">Serviços</h2>
+                <p class="muted">Principais serviços online disponibilizados pela EDM.</p>
+                <div class="grid" style="margin-top:12px">
+                    <div class="card">
+                        <h3>1. Consulta de faturas</h3>
+                        <p class="muted">Ver, imprimir e exportar faturas.</p>
+                    </div>
+                    <div class="card">
+                        <h3>2. Pagamentos</h3>
+                        <p class="muted">Multiplos meios de pagamento integrados.</p>
+                    </div>
+                    <div class="card">
+                        <h3>3. Reportar avarias</h3>
+                        <p class="muted">Formulário simples com geolocalização opcional.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section style="margin-top:18px" aria-labelledby="contactos" id="contactos">
+                <h2 id="contactosTitle">Contactos & Apoio</h2>
+                <div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                    <div style="min-width:180px">
+                        <div style="font-weight:700">Linha de Apoio 24/7</div>
+                        <div class="muted">+258 84 000 0000</div>
+                    </div>
+                    <div style="flex:1">
+                        <div style="font-weight:700">Email</div>
+                        <div class="muted">suporte@edm.co.mz</div>
+                    </div>
+                    <div style="min-width:160px">
+                        <div style="font-weight:700">Serviço ao Cliente</div>
+                        <div class="muted">Atendimento presencial mediante agendamento</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer role="contentinfo">
+        <div class="container footer-grid" style="align-items:center">
+            <div style="font-weight:700">Electricidade de Moçambique</div>
+            <div class="muted">© EDM — Todos os direitos reservados</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+            <a href="#" class="muted">Política de Privacidade</a>
+            <a href="#" class="muted">Termos</a>
+            <a href="#" class="muted">Acessibilidade</a>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        menuToggle && menuToggle.addEventListener('click', ()=>{
+        const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!expanded));
+        if(!expanded){
+        mobileNav.style.display = 'block';
+        } else {
+        mobileNav.style.display = 'none';
+        }
+        });
+
+        function openPayment(){
+        alert('Abrir fluxo de pagamento — integração necessária');
+        }
+        function openReport(){
+        alert('Abrir formulário de relatório de avaria');
+        }
+        function openRequest(){
+        alert('Abrir pedido de ligação — começar formulário');
+        }
+        document.addEventListener('keydown', (e)=>{
+        if(e.key === 'Escape'){
+        mobileNav.style.display = 'none';
+        menuToggle && menuToggle.setAttribute('aria-expanded','false');
+        }
+        });
+        (function(){
+        let usingMouse = false;
+        window.addEventListener('mousedown', ()=> usingMouse=true);
+        window.addEventListener('keydown', (e)=>{ if(e.key === 'Tab') usingMouse=false });
+        document.addEventListener('focusin', (e)=>{
+        if(!usingMouse && e.target){
+        e.target.style.boxShadow = 'var(--focus)';
+        }
+        });
+        document.addEventListener('focusout', (e)=>{ if(e.target) e.target.style.boxShadow = '' });
+        })();
+        document.addEventListener('DOMContentLoaded', ()=>{
+        const imgs = document.querySelectorAll('img');
+        imgs.forEach(img=>{ img.loading = 'lazy'; });
+        });
+    </script>
+</body>
+</html>
